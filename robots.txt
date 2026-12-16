@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://anilbaroliya142-netizen.github.io/veer-tejaji-photography/sitemap.xml
