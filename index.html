@@ -22,7 +22,8 @@
   "name": "Veer Tejaji Photography",
   "description": "Wedding, Pre-Wedding, Haldi, Engagement, Bridal and Cinematic Photography Studio.",
   "image": "images/wedding-couple.jpg",
-  "telephone": "+91-8251039198",
+  "telephone": "+91-7987523321",
+  "email": "banbaribar@gmail.com",
   "serviceType": [
     "Wedding Photography",
     "Pre-Wedding Shoot",
@@ -759,6 +760,12 @@ nav a:not(.nav-cta):hover::after {
     color: var(--text-muted);
 }
 
+.direct-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .direct-whatsapp {
     display: inline-flex;
     align-items: center;
@@ -777,6 +784,47 @@ nav a:not(.nav-cta):hover::after {
 .direct-whatsapp:hover {
     background: #18b554;
     transform: translateY(-2px);
+}
+
+.direct-email {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-light);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.direct-email:hover {
+    background: rgba(212, 175, 55, 0.22);
+    transform: translateY(-2px);
+}
+
+.contact-meta {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px;
+    color: #d4d4df;
+}
+
+.contact-meta a {
+    color: var(--gold-light);
+    text-decoration: none;
+}
+
+.contact-meta a:hover {
+    text-decoration: underline;
 }
 
 .booking-form-card {
@@ -1307,12 +1355,22 @@ footer a:hover {
                     </div>
                 </div>
             </div>
-            <a href="https://wa.me/918251039198?text=Hello%2C%20I%20want%20to%20book%20a%20photography%20shoot."
-               class="direct-whatsapp"
-               target="_blank"
-               rel="noopener">
-                Chat Directly on WhatsApp
-            </a>
+            <div class="contact-meta">
+                <div><strong>WhatsApp / Call:</strong> <a href="tel:+917987523321">+91 7987523321</a></div>
+                <div><strong>Email:</strong> <a href="mailto:banbaribar@gmail.com">banbaribar@gmail.com</a></div>
+            </div>
+            <div class="direct-actions">
+                <a href="https://wa.me/917987523321?text=Hello%20Veer%20Tejaji%20Photography%2C%20I%20want%20to%20book%20a%20photography%20shoot."
+                   class="direct-whatsapp"
+                   target="_blank"
+                   rel="noopener">
+                    Chat on WhatsApp (7987523321)
+                </a>
+                <a href="mailto:banbaribar@gmail.com?subject=Photography%20Booking%20Inquiry%20-%20Veer%20Tejaji%20Photography"
+                   class="direct-email">
+                    Email: banbaribar@gmail.com
+                </a>
+            </div>
         </div>
 
         <div class="booking-form-card">
@@ -1377,12 +1435,12 @@ footer a:hover {
             </ul>
         </div>
         <div>
-            <h4>Services</h4>
+            <h4>Contact &amp; Booking</h4>
             <ul>
-                <li>Wedding Photography</li>
-                <li>Pre-Wedding Shoots</li>
-                <li>Cinematic Films</li>
-                <li>Haldi &amp; Engagement Events</li>
+                <li><a href="https://wa.me/917987523321?text=Hello%20Veer%20Tejaji%20Photography%2C%20I%20want%20to%20book%20a%20photography%20shoot." target="_blank" rel="noopener">WhatsApp: +91 7987523321</a></li>
+                <li><a href="mailto:banbaribar@gmail.com">Email: banbaribar@gmail.com</a></li>
+                <li>Wedding &amp; Pre-Wedding Shoots</li>
+                <li>Cinematic Films &amp; Events</li>
             </ul>
         </div>
     </div>
@@ -1394,7 +1452,7 @@ footer a:hover {
 <!-- WHATSAPP BOOKING -->
 
 <a
-    href="https://wa.me/918251039198?text=Hello%2C%20I%20want%20to%20book%20a%20photography%20shoot."
+    href="https://wa.me/917987523321?text=Hello%20Veer%20Tejaji%20Photography%2C%20I%20want%20to%20book%20a%20photography%20shoot."
     class="whatsapp-btn"
     target="_blank"
     rel="noopener">
@@ -1502,7 +1560,7 @@ document.querySelectorAll(".service-link[data-service]").forEach(function(link) 
     });
 });
 
-/* BOOKING SUBMISSION (Java Backend + WhatsApp Static-Host Fallback) */
+/* BOOKING SUBMISSION (WhatsApp 7987523321 + Email banbaribar@gmail.com + Local Java Fallback) */
 
 function buildWhatsAppBookingUrl(formData) {
     const text =
@@ -1512,7 +1570,18 @@ function buildWhatsAppBookingUrl(formData) {
         "Event Date: " + (formData.get("Event Date") || "") + "\n" +
         "Photography Type: " + (formData.get("Photography Type") || "") + "\n" +
         "Details: " + (formData.get("Message") || "");
-    return "https://wa.me/918251039198?text=" + encodeURIComponent(text);
+    return "https://wa.me/917987523321?text=" + encodeURIComponent(text);
+}
+
+function buildMailtoBookingUrl(formData) {
+    const subject = "New Booking Request - " + (formData.get("Photography Type") || "Photography") + " (" + (formData.get("Name") || "") + ")";
+    const body =
+        "Name: " + (formData.get("Name") || "") + "\n" +
+        "Phone: " + (formData.get("Phone") || "") + "\n" +
+        "Event Date: " + (formData.get("Event Date") || "") + "\n" +
+        "Photography Type: " + (formData.get("Photography Type") || "") + "\n" +
+        "Details: " + (formData.get("Message") || "");
+    return "mailto:banbaribar@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 
 document.getElementById("bookingForm")
@@ -1524,45 +1593,61 @@ document.getElementById("bookingForm")
     const message = document.getElementById("bookingMessage");
     const button = form.querySelector("button");
     const formData = new FormData(form);
+    const whatsappUrl = buildWhatsAppBookingUrl(formData);
+    const mailtoUrl = buildMailtoBookingUrl(formData);
 
     button.disabled = true;
     button.textContent = "Sending...";
     message.textContent = "";
 
+    // Open WhatsApp directly on user click so popup blockers allow it
+    window.open(whatsappUrl, "_blank", "noopener");
+
+    let emailSent = false;
     try {
-
-        const response = await fetch("/booking", {
+        const emailResponse = await fetch("https://formsubmit.co/ajax/banbaribar@gmail.com", {
             method: "POST",
-            body: new URLSearchParams(formData)
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                _subject: "New Booking - Veer Tejaji Photography",
+                _template: "table",
+                Name: formData.get("Name") || "",
+                Phone: formData.get("Phone") || "",
+                Event_Date: formData.get("Event Date") || "",
+                Photography_Type: formData.get("Photography Type") || "",
+                Message: formData.get("Message") || ""
+            })
         });
-
-        const result = await response.text();
-
-        if (!response.ok) {
-            throw new Error(result);
-        }
-
-        message.textContent =
-            "Booking saved successfully!";
-
-        form.reset();
-
-    } catch (error) {
-
-        const whatsappUrl = buildWhatsAppBookingUrl(formData);
-        window.open(whatsappUrl, "_blank", "noopener");
-        message.innerHTML =
-            'Opening WhatsApp to send your booking request. <a href="' +
-            whatsappUrl +
-            '" target="_blank" rel="noopener" style="color:#d4af37;text-decoration:underline;">Click here if it did not open</a>.';
-        form.reset();
-
-    } finally {
-
-        button.disabled = false;
-        button.textContent = "Send Booking Request";
-
+        emailSent = emailResponse.ok;
+    } catch (err) {
+        emailSent = false;
     }
+
+    if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+        try {
+            await fetch("/booking", {
+                method: "POST",
+                body: new URLSearchParams(formData)
+            });
+        } catch (err) {
+            // Local Java server optional when static
+        }
+    }
+
+    message.innerHTML =
+        (emailSent
+            ? "Booking request sent to Email (banbaribar@gmail.com) &amp; WhatsApp! "
+            : "Booking ready for WhatsApp &amp; Email! ") +
+        '<a href="' + whatsappUrl + '" target="_blank" rel="noopener" style="color:#25D366;text-decoration:underline;">Open WhatsApp (7987523321)</a>' +
+        ' &bull; ' +
+        '<a href="' + mailtoUrl + '" style="color:#d4af37;text-decoration:underline;">Send via Email App</a>';
+
+    form.reset();
+    button.disabled = false;
+    button.textContent = "Send Booking Request";
 
 });
 
